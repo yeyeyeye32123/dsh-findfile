@@ -14,7 +14,7 @@ import {
 
 test('projection identity and initial state', () => {
   assert.equal(PROJECTION_KEY, 'fileFolders');
-  assert.equal(STATE_VERSION, 2);
+  assert.equal(STATE_VERSION, 3);
   assert.deepEqual(createInitialState({ cwd: 'D:\\work part' }), { cwd: 'D:\\work part', entries: [] });
   assert.equal(createInitialState({}).cwd, null);
 });
@@ -102,6 +102,21 @@ test('buildView falls back to cwd with no file references', () => {
     totalFiles: 0,
     totalFolders: 0,
   });
+});
+
+test('buildView ignores stray backslash tokens and falls back to cwd', () => {
+  const initial = createInitialState({ cwd: 'D:\\work part' });
+  const state = applySessionEvent(initial, {
+    type: 'tool/call',
+    seq: 1,
+    data: { name: 'pwsh', arguments: JSON.stringify({ command: String.raw`p.replace('\\','/')` }) },
+  });
+  assert.deepEqual(state.entries, []);
+  assert.equal(buildView(state).targetDir, 'D:\\work part');
+  const stale = { cwd: 'D:\\work part', entries: [{
+    kind: 'dir', source: 'pwsh', path: '\\' + "'", dir: '\\' + "'", seq: 1,
+  }] };
+  assert.equal(buildView(stale).targetDir, 'D:\\work part');
 });
 
 test('target folder prefers the folder holding most files of the latest delivered batch', () => {

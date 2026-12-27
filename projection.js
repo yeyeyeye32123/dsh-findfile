@@ -13,11 +13,12 @@ import {
   parentDir,
   baseName,
   dirKey,
+  isWindowsStyle,
   pathKey,
 } from './paths.js';
 
 export const PROJECTION_KEY = 'fileFolders';
-export const STATE_VERSION = 2;
+export const STATE_VERSION = 3;
 
 const KIND_FILE = 'file';
 const KIND_DIR = 'dir';
@@ -37,7 +38,8 @@ function isNoiseDir(dir) {
 function pickTargetDir(entries, cwd) {
   const candidates = (Array.isArray(entries) ? entries : []).filter(entry =>
     entry && typeof entry.path === 'string' && typeof entry.dir === 'string'
-    && entry.dir && !isNoiseDir(entry.dir));
+    && entry.dir && !isNoiseDir(entry.dir)
+    && (isWindowsStyle(entry.path) || entry.path.startsWith('/')));
   const newestWhere = predicate => {
     let maxSeq = -Infinity;
     let hit = null;

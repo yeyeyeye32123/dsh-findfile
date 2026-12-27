@@ -29,11 +29,23 @@ test('resolveCandidate resolves relative paths against the session cwd', () => {
 
 test('path helpers preserve Windows and POSIX flavors', () => {
   assert.equal(isWindowsStyle('C:\\a\\b.md'), true);
+  assert.equal(isWindowsStyle(String.raw`\\'`), false);
+  assert.equal(isWindowsStyle(String.raw`\\server\share\a.md`), true);
   assert.equal(isWindowsStyle('/home/user/a.md'), false);
   assert.equal(parentDir('D:\\work part\\practice\\M1.pdf'), 'D:\\work part\\practice');
   assert.equal(parentDir('/home/user/a.txt'), '/home/user');
   assert.equal(baseName('D:\\work\\a.pdf'), 'a.pdf');
   assert.equal(dirKey('D:\\Work\\A'), 'd:\\work\\a');
+});
+
+test('ignores backslash escapes from shell code', () => {
+  assert.equal(resolveCandidate('\\' + "'", 'D:\\work'), null);
+  const shell = extractPathsFromToolCall(
+    'pwsh',
+    JSON.stringify({ command: String.raw`p.replace('\\','/')` }),
+    'D:\\work',
+  );
+  assert.deepEqual(shell, []);
 });
 
 test('extractPathsFromText handles markdown links, code spans and @ references', () => {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3 - 2026-12-27
+
+- Fixed stray backslash escapes from shell/Python snippets (for example `p.replace('\\','/')`) being treated as a drive-relative path: such fragments are ignored, so a conversation with no real file paths falls back to the session working directory.
+- Bumped the projection state version so cached sessions drop previously stored stray entries.
+
 ## 1.1.2 - 2026-12-27
 
 - Fixed target-folder selection when the latest delivery mentions files in several folders: the folder holding the most files from that latest batch is preferred (ties keep the first folder), so a message mentioning both project files and an asset subfolder opens the project folder.

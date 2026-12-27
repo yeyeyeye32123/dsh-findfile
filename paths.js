@@ -50,7 +50,8 @@ const GLOB_DIR_TOOLS = new Set(['glob', 'list_dir', 'ls']);
 const COMMON_EXT = /\.(?:pdf|md|markdown|docx?|pptx?|xlsx?|csv|tsv|txt|log|json|jsonl|ya?ml|toml|ini|cfg|conf|xml|html?|css|scss|js|mjs|cjs|jsx|ts|tsx|py|ps1|psm1|bat|cmd|sh|zsh|zip|rar|7z|tar|gz|png|jpe?g|gif|webp|bmp|ico|svg|mp3|wav|flac|mp4|mov|avi|mkv|ipynb|tex|bib|exe|lnk|java|c|cpp|h|go|rs|rb|php|sql|vue|svelte)$/i;
 
 export function isWindowsStyle(value) {
-  return typeof value === 'string' && (/^[A-Za-z]:[\\/]/.test(value) || /^\\\\[^\\]/.test(value));
+  return typeof value === 'string' && (/^[A-Za-z]:[\\/]/.test(value)
+    || /^\\\\[^\\\s]+\\[^\\\s]/.test(value));
 }
 
 export function flavorOfPath(value) {
@@ -144,6 +145,9 @@ export function resolveCandidate(raw, cwd) {
   s = decodePercentEscapes(s);
   if (s === '.' || s === '..' || s === '/' || s === '\\') return null;
   if (/^[A-Za-z]:(?![\\/])/.test(s)) return null;
+  // A lone leading backslash is a drive-relative fragment, usually a code
+  // escape such as p.replace('\\','/') rather than a real path.
+  if (/^\\/.test(s) && !/^\\\\[^\\\s]+\\[^\\\s]/.test(s)) return null;
 
   const cwdWin = isWindowsStyle(cwd);
   const cwdPosix = typeof cwd === 'string' && cwd.startsWith('/') && !cwdWin;
