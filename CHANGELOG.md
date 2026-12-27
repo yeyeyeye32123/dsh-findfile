@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 - 2026-12-27
+
+- Fixed target-folder selection when the latest delivery mentions files in several folders: the folder holding the most files from that latest batch is preferred (ties keep the first folder), so a message mentioning both project files and an asset subfolder opens the project folder.
+
 ## 1.1.1 - 2026-12-27
 
 - Added compatibility with DSH 0.4.0-rc.1; `engines.dsh` now covers `0.3.x` and `0.4.x`.

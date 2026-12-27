@@ -104,6 +104,40 @@ test('buildView falls back to cwd with no file references', () => {
   });
 });
 
+test('target folder prefers the folder holding most files of the latest delivered batch', () => {
+  const initial = createInitialState({ cwd: 'D:\\work\\project' });
+  const files = [
+    'assets/screenshot-1.png',
+    'assets/screenshot-2.png',
+    'screenshots.json',
+    'README.md',
+    'CHANGELOG.md',
+  ];
+  const text = files.map(file => `[${file}](${file})`).join('\n');
+  const state = applySessionEvent(initial, {
+    type: 'assistant/message',
+    seq: 50,
+    data: { message: { content: [{ type: 'text', text }] } },
+  });
+  assert.equal(buildView(state).targetDir, 'D:\\work\\project');
+});
+
+test('target folder tie keeps the first folder in the latest delivered message', () => {
+  const initial = createInitialState({ cwd: 'D:\\work\\概率论真题' });
+  const text = [
+    '[练习](practice/M1_练习.pdf)',
+    '[详解](practice/M1_详解.pdf)',
+    '[合集练习](概率论期末专项练习.pdf)',
+    '[合集详解](概率论期末专项详解.pdf)',
+  ].join('\n');
+  const state = applySessionEvent(initial, {
+    type: 'assistant/message',
+    seq: 60,
+    data: { message: { content: [{ type: 'text', text }] } },
+  });
+  assert.equal(buildView(state).targetDir, 'D:\\work\\概率论真题\\practice');
+});
+
 test('schemas accept valid state/view and reject malformed values', () => {
   let state = createInitialState({ cwd: 'D:\\work' });
   state = applySessionEvent(state, {

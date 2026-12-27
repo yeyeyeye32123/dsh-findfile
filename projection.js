@@ -51,9 +51,24 @@ function pickTargetDir(entries, cwd) {
     }
     return hit;
   };
-  const delivered = newestWhere(entry => entry.kind === KIND_FILE
+  const delivered = candidates.filter(entry => entry.kind === KIND_FILE
     && DELIVERED_SOURCES.has(entry.source));
-  if (delivered) return delivered.dir;
+  if (delivered.length > 0) {
+    const maxSeq = Math.max(...delivered.map(entry => entry.seq || 0));
+    const latest = delivered.filter(entry => (entry.seq || 0) === maxSeq);
+    const groups = new Map();
+    for (const entry of latest) {
+      const key = dirKey(entry.dir);
+      const group = groups.get(key);
+      if (group) group.count += 1;
+      else groups.set(key, { dir: entry.dir, count: 1 });
+    }
+    let best = null;
+    for (const group of groups.values()) {
+      if (!best || group.count > best.count) best = group;
+    }
+    if (best) return best.dir;
+  }
   const userFile = newestWhere(entry => entry.kind === KIND_FILE && entry.source === 'user');
   if (userFile) return userFile.dir;
   const anyFile = newestWhere(entry => entry.kind === KIND_FILE);
