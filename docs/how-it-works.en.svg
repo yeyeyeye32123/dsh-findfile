@@ -82,7 +82,7 @@
   <text x="680" y="234" class="mono" fill="#065f46">D:\work part\probability</text>
   <text x="680" y="252" class="mono" fill="#065f46">\practice</text>
   <text x="658" y="274" class="muted" fill="#047857">folder to open</text>
-  <text x="646" y="326" class="body">1. Newest delivered / written file</text>
+  <text x="646" y="326" class="body">1. Most files in newest batch</text>
   <text x="646" y="354" class="body">2. User reference, any file</text>
   <text x="646" y="382" class="body">3. Session working directory</text>
   <rect x="644" y="414" width="204" height="92" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>

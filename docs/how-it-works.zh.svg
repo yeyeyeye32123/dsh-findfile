@@ -82,7 +82,7 @@
   <text x="680" y="234" class="mono" fill="#065f46">D:\work part\概率论</text>
   <text x="680" y="252" class="mono" fill="#065f46">真题\practice</text>
   <text x="658" y="274" class="muted" fill="#047857">将打开的文件夹</text>
-  <text x="646" y="326" class="body">优先：最近交付 / 写入的文件</text>
+  <text x="646" y="326" class="body">优先：最近一批中文件最多的目录</text>
   <text x="646" y="354" class="body">其次：用户引用、任意文件</text>
   <text x="646" y="382" class="body">最后：会话工作目录</text>
   <rect x="644" y="414" width="204" height="92" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>

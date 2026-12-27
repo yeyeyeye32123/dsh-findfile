@@ -23,8 +23,11 @@ Four steps: **path clues in the conversation → Host session projection (paths 
 - Adds a compact **文件夹** (Folder) button to the session header, next to the status chips.
 - Resolves the conversation's file folder from the session record itself: file links in replies, files written, edited or presented by tools, and files referenced by the user.
 - Prefers the folder holding the most files from the latest delivery batch (files delivered or written by the assistant). This avoids jumping into a narrow asset subfolder when the latest message also delivered project-level files. Temporary, dependency, system and cache directories are ignored. If no file is found, it falls back to the session working directory.
+- Validates path clues and ignores malformed fragments (for example escaped backslashes from shell or Python snippets), so code snippets cannot be mistaken for folders.
 - Works with historical conversations opened later: if the projection has not arrived with the session baseline, the plugin fetches that session's projection when the conversation view loads or when you click the button, then opens the folder.
 - Hover the button to see the exact path that will be opened.
+
+See [CHANGELOG.md](CHANGELOG.md) for the latest fixes (including v1.1.3's handling of malformed path fragments and the session working-directory fallback).
 
 ## Requirements
 
@@ -67,7 +70,7 @@ The Host half registers one DSH session projection that folds the durable sessio
 - `assistant/message` content, including Markdown file links
 - `workspace-root/change` for the working directory
 
-Paths are normalized and percent-decoded. For the target folder, the plugin looks at files with a delivered/written source (`assistant`, `present`, `write`, `edit`, `apply_patch`, ...) from the most recent delivery event and chooses the folder containing the most of them (ties keep the folder that appears first). If no delivered file is found, it then uses the newest user-referenced file, then any file, then any touched entry, and finally the session working directory. Folders under `node_modules`, temp directories, `AppData`, `Program Files`, `.git`, `.cache`, `.dsh*`, `.asar` archives and similar system/dependency paths are excluded.
+Paths are normalized and percent-decoded. Path clues are validated: fragments that are not absolute Windows or POSIX paths (such as a lone backslash-escaped quote from a shell snippet) are discarded. For the target folder, the plugin looks at files with a delivered/written source (`assistant`, `present`, `write`, `edit`, `apply_patch`, ...) from the most recent delivery event and chooses the folder containing the most of them (ties keep the folder that appears first). If no delivered file is found, it then uses the newest user-referenced file, then any file, then any touched entry, and finally the session working directory. Folders under `node_modules`, temp directories, `AppData`, `Program Files`, `.git`, `.cache`, `.dsh*`, `.asar` archives and similar system/dependency paths are excluded.
 
 ## Privacy
 
