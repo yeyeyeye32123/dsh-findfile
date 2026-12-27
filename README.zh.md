@@ -31,7 +31,7 @@
 ### 从 GitHub 安装（插件 → 添加插件）
 
 1. 打开 DSH → **插件** → **添加插件**。
-2. 在插件来源中粘贴 `https://github.com/yeyeyeye32123/dsh-file-folders` 并确认。
+2. 在插件来源中粘贴 `https://github.com/yeyeyeye32123/dsh-findfile` 并确认。
 3. 如果标题栏按钮没有立刻出现，刷新页面（桌面端按 `Ctrl+R`）。
 
 DSH 支持从 Git 地址、tarball、本地目录和 npm 包安装插件。从 GitHub 安装需要本机有 `git` 且能访问 GitHub；如果网络访问 GitHub 困难，可以先克隆仓库，再安装本地目录。
@@ -39,7 +39,7 @@ DSH 支持从 Git 地址、tarball、本地目录和 npm 包安装插件。从 G
 ### 从本地克隆安装
 
 ```sh
-git clone https://github.com/yeyeyeye32123/dsh-file-folders
+git clone https://github.com/yeyeyeye32123/dsh-findfile
 ```
 
 然后在 DSH → 插件 → 添加插件，填入克隆目录的绝对路径。
@@ -72,8 +72,8 @@ Host 端注册一个 DSH 会话投影，从持久化会话事件中收集：
 ## 开发
 
 ```sh
-git clone https://github.com/yeyeyeye32123/dsh-file-folders
-cd dsh-file-folders
+git clone https://github.com/yeyeyeye32123/dsh-findfile
+cd dsh-findfile
 npm test
 ```
 

@@ -31,7 +31,7 @@ Four steps: **path clues in the conversation → Host session projection (paths 
 ### From GitHub (Plugins → Add plugin)
 
 1. Open DSH → **Plugins** → **Add plugin**.
-2. Paste `https://github.com/yeyeyeye32123/dsh-file-folders` as the plugin source and confirm.
+2. Paste `https://github.com/yeyeyeye32123/dsh-findfile` as the plugin source and confirm.
 3. If the header button does not appear immediately, refresh the page (`Ctrl+R` in the desktop app).
 
 DSH installs plugins from Git addresses, tarballs, local directories and npm packages. Installing from GitHub needs `git` and network access to GitHub. If GitHub is hard to reach from your network, clone the repository and install the local directory instead.
@@ -39,7 +39,7 @@ DSH installs plugins from Git addresses, tarballs, local directories and npm pac
 ### From a local clone
 
 ```sh
-git clone https://github.com/yeyeyeye32123/dsh-file-folders
+git clone https://github.com/yeyeyeye32123/dsh-findfile
 ```
 
 Then use DSH → Plugins → Add plugin → enter the absolute path of the cloned directory.
@@ -72,8 +72,8 @@ Paths are normalized and percent-decoded. For the target folder, the plugin pref
 ## Development
 
 ```sh
-git clone https://github.com/yeyeyeye32123/dsh-file-folders
-cd dsh-file-folders
+git clone https://github.com/yeyeyeye32123/dsh-findfile
+cd dsh-findfile
 npm test
 ```
 

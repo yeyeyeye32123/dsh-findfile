@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 - 2026-12-27
+
+- Renamed the package and repository to `dsh-findfile`.
+- Updated install links and marketplace metadata.
+
 ## 1.0.0 - 2026-12-27
 
 - Initial public release.

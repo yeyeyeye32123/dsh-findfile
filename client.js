@@ -3,14 +3,14 @@
  * of the current conversation directly in the system file manager.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-file-folders',
+  id: 'dsh-findfile',
   factory(require) {
     const React = require('react');
     const { createElement: h, Fragment, useEffect, useRef, useState } = React;
 
     const NS = 'fileFolders';
     const SLOT = 'conversation.session.header.actions';
-    const ENTRY_ID = 'file-folders';
+    const ENTRY_ID = 'findfile';
 
     const ZH = {
       button: '文件夹',
@@ -198,7 +198,7 @@ window.__ModuleLoader__.load({
             type: 'button',
             title: folder ? t('buttonTitle') + '\n' + folder : t('noCwd'),
             'aria-label': t('buttonTitle'),
-            'data-file-folders-button': '',
+            'data-findfile-button': '',
             disabled: busy,
             onClick: openConversationFolder,
             style: {
@@ -258,7 +258,7 @@ window.__ModuleLoader__.load({
 
         ctx.effect(function registerLocale() {
           return ctx.locale.register(NS, { zh: ZH, en: EN });
-        }, 'file-folders: locale');
+        }, 'findfile: locale');
 
         const Action = createComponent({ remoteRef });
 

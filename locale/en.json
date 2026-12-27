@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Conversation folder",
-    "description": "Adds a folder button to the session header: one click opens the folder containing the current conversation's files in the system file manager.",
+    "description": "Adds a folder button to the conversation header that opens the folder containing the current conversation's files in the system file manager.",
     "detail": "docs/DETAIL.md"
   }
 }

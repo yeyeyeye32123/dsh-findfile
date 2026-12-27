@@ -42,6 +42,6 @@ export const fileFoldersProjection = {
 
 export function apply(ctx) {
   Promise.resolve(ctx.sessionProjections.register(fileFoldersProjection)).catch((error) => {
-    console.error('[file-folders] could not register the session projection:', error);
+    console.error('[findfile] could not register the session projection:', error);
   });
 }
