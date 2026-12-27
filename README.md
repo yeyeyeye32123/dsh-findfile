@@ -12,12 +12,16 @@ A community plugin for DeepSeek Harness (DSH). It adds a **folder button** to th
 
 Four steps: **path clues in the conversation → Host session projection (paths only, no file contents) → pick the target folder by priority → one click on the header folder button to open it in your file manager**.
 
+## Screenshot
+
+![The folder button in the conversation header](assets/screenshot-1.png)
+
 ## Features
 
 - Adds a compact **文件夹** (Folder) button to the session header, next to the status chips.
 - Resolves the conversation's file folder from the session record itself: file links in replies, files written, edited or presented by tools, and files referenced by the user.
 - Prefers the newest folder containing a file delivered or written by the assistant. Temporary, dependency, system and cache directories are ignored. If no file is found, it falls back to the session working directory.
-- Works with historical conversations opened later: if the projection has not arrived with the session baseline, the plugin fetches that session's projection on hover or click and then opens the folder.
+- Works with historical conversations opened later: if the projection has not arrived with the session baseline, the plugin fetches that session's projection when the conversation view loads or when you click the button, then opens the folder.
 - Hover the button to see the exact path that will be opened.
 
 ## Requirements
