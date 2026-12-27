@@ -16,6 +16,8 @@ Four steps: **path clues in the conversation → Host session projection (paths 
 
 ![The folder button in the conversation header](assets/screenshot-1.png)
 
+![The conversation folder opened in File Explorer](assets/screenshot-2.png)
+
 ## Features
 
 - Adds a compact **文件夹** (Folder) button to the session header, next to the status chips.

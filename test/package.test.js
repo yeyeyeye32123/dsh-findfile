@@ -30,6 +30,7 @@ test('release metadata files exist', () => {
     'docs/how-it-works.en.svg',
     'assets/icon-180.png',
     'assets/screenshot-1.png',
+    'assets/screenshot-2.png',
     'screenshots.json',
   ]) {
     assert.ok(readFileSync(new URL(file, root)).length > 0, `${file} should not be empty`);
