@@ -33,3 +33,8 @@ test('release metadata files exist', () => {
     assert.ok(readFileSync(new URL(file, root)).length > 0, `${file} should not be empty`);
   }
 });
+
+test('engines.dsh covers DSH 0.3 and 0.4 releases', () => {
+  const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+  assert.equal(pkg.engines.dsh, '^0.3.0-rc.3 || ^0.4.0-rc.1');
+});

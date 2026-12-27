@@ -1,6 +1,6 @@
 {
   "name": "dsh-findfile",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Adds a button to the conversation header that opens the folder containing the current conversation's files in the system file manager.",
   "keywords": [
     "deepseek-harness",
@@ -42,7 +42,7 @@
     "test": "node --test"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.3",
+    "dsh": "^0.3.0-rc.3 || ^0.4.0-rc.1",
     "node": ">=22"
   },
   "dsh": {

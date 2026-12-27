@@ -22,7 +22,7 @@ Four steps: **path clues in the conversation → Host session projection (paths 
 
 ## Requirements
 
-- DeepSeek Harness `0.3.0-rc.3` or a compatible `0.3.x` release.
+- DeepSeek Harness `0.3.0-rc.3` or `0.4.0-rc.1` (and compatible `0.3.x` / `0.4.x` releases).
 - A DSH desktop/web setup with the local desktop-file service enabled.
 - Verified on Windows 11. macOS and Linux are expected to work through DSH's desktop-file service, but are not yet tested.
 

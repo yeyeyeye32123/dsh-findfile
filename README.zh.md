@@ -22,7 +22,7 @@
 
 ## 环境要求
 
-- DeepSeek Harness `0.3.0-rc.3` 或兼容的 `0.3.x` 版本。
+- DeepSeek Harness `0.3.0-rc.3` 或 `0.4.0-rc.1`（兼容的 `0.3.x` / `0.4.x` 版本）。
 - 已启用本地桌面文件服务的 DSH 桌面端/Web 端环境。
 - 已在 Windows 11 验证。macOS 和 Linux 预期可通过 DSH 的桌面文件服务工作，但尚未测试。
 

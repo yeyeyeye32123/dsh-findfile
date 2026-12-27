@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 - 2026-12-27
+
+- Added compatibility with DSH 0.4.0-rc.1; `engines.dsh` now covers `0.3.x` and `0.4.x`.
+
 ## 1.1.0 - 2026-12-27
 
 - Renamed the package and repository to `dsh-findfile`.
