@@ -1,0 +1,55 @@
+{
+  "name": "dsh-file-folders",
+  "version": "1.0.0",
+  "description": "DSH plugin: open the folder containing the current conversation's files from the session header with one click.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "conversation",
+    "file-manager",
+    "folder"
+  ],
+  "license": "MIT",
+  "author": "yeyeyeye32123",
+  "homepage": "https://github.com/yeyeyeye32123/dsh-file-folders#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeyeyeye32123/dsh-file-folders.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yeyeyeye32123/dsh-file-folders/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "projection.js",
+    "paths.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3",
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-locale"]
+    }
+  }
+}

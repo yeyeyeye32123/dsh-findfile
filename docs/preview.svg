@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="A session header folder button opens the conversation folder in File Explorer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7faff"/>
+      <stop offset="1" stop-color="#e4eefb"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1e3a5f" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="640" height="300" rx="24" fill="url(#bg)"/>
+  <g filter="url(#shadow)">
+    <rect x="30" y="42" width="330" height="216" rx="14" fill="#ffffff"/>
+  </g>
+  <rect x="30" y="42" width="330" height="42" rx="14" fill="#f1f5fb"/>
+  <rect x="30" y="70" width="330" height="14" fill="#f1f5fb"/>
+  <circle cx="54" cy="63" r="5" fill="#cbd5e1"/>
+  <rect x="72" y="57" width="88" height="12" rx="6" fill="#cbd5e1"/>
+  <rect x="190" y="55" width="48" height="16" rx="8" fill="#e2e8f0"/>
+  <rect x="252" y="53" width="86" height="20" rx="7" fill="url(#btn)"/>
+  <path d="M263 59h7l2 2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z" fill="#ffffff"/>
+  <rect x="284" y="58" width="38" height="6" rx="3" fill="#dbeafe"/>
+  <rect x="284" y="66" width="24" height="4" rx="2" fill="#bfdbfe"/>
+  <rect x="52" y="104" width="180" height="10" rx="5" fill="#e2e8f0"/>
+  <rect x="52" y="122" width="250" height="8" rx="4" fill="#eef2f7"/>
+  <rect x="52" y="136" width="220" height="8" rx="4" fill="#eef2f7"/>
+  <rect x="188" y="162" width="148" height="42" rx="12" fill="#eaf2ff"/>
+  <rect x="200" y="174" width="120" height="7" rx="3.5" fill="#c7dcfb"/>
+  <rect x="200" y="186" width="86" height="7" rx="3.5" fill="#d6e6fd"/>
+  <path d="M376 150h34" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+  <path d="M402 140l12 10-12 10" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="url(#shadow)">
+    <rect x="430" y="46" width="182" height="208" rx="12" fill="#ffffff"/>
+  </g>
+  <rect x="430" y="46" width="182" height="34" rx="12" fill="#e8f0fb"/>
+  <rect x="430" y="68" width="182" height="12" fill="#e8f0fb"/>
+  <circle cx="448" cy="63" r="4" fill="#9db8d8"/>
+  <rect x="460" y="57" width="96" height="11" rx="5.5" fill="#c3d7ef"/>
+  <path d="M452 102h8l3 3h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-21a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2z" fill="#fbbf24"/>
+  <rect x="486" y="103" width="86" height="8" rx="4" fill="#dbe6f2"/>
+  <rect x="452" y="132" width="10" height="13" rx="2" fill="#93c5fd"/>
+  <rect x="474" y="133" width="100" height="8" rx="4" fill="#e5edf7"/>
+  <rect x="452" y="158" width="10" height="13" rx="2" fill="#93c5fd"/>
+  <rect x="474" y="159" width="82" height="8" rx="4" fill="#e5edf7"/>
+  <rect x="452" y="184" width="10" height="13" rx="2" fill="#93c5fd"/>
+  <rect x="474" y="185" width="92" height="8" rx="4" fill="#e5edf7"/>
+  <rect x="452" y="210" width="10" height="13" rx="2" fill="#93c5fd"/>
+  <rect x="474" y="211" width="74" height="8" rx="4" fill="#e5edf7"/>
+</svg>
