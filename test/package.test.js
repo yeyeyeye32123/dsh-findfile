@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const root = new URL('../', import.meta.url);
+
+test('client module id matches the package name', () => {
+  const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+  const client = readFileSync(new URL('client.js', root), 'utf8');
+  const match = client.match(/window\.__ModuleLoader__\.load\(\{\s*id:\s*'([^']+)'/);
+  assert.ok(match, 'client loader id should be present');
+  assert.equal(match[1], pkg.name);
+});
+
+test('bundle patch row uses the package name', () => {
+  const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+  const patch = readFileSync(new URL('cordis.patch.yml', root), 'utf8');
+  assert.match(patch, new RegExp(`name:\\s*'${pkg.name}'`));
+  assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
+});
+
+test('release metadata files exist', () => {
+  for (const file of ['README.md', 'README.zh.md', 'LICENSE', 'CHANGELOG.md', 'docs/preview.svg']) {
+    assert.ok(readFileSync(new URL(file, root)).length > 0, `${file} should not be empty`);
+  }
+});

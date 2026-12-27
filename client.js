@@ -3,7 +3,7 @@
  * of the current conversation directly in the system file manager.
  */
 window.__ModuleLoader__.load({
-  id: '@local/file-folders',
+  id: 'dsh-file-folders',
   factory(require) {
     const React = require('react');
     const { createElement: h, Fragment, useEffect, useRef, useState } = React;
