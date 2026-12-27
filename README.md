@@ -6,6 +6,12 @@ A community plugin for DeepSeek Harness (DSH). It adds a **folder button** to th
 
 ![Preview](docs/preview.svg)
 
+## At a glance
+
+![How it works](docs/how-it-works.en.svg)
+
+Four steps: **path clues in the conversation → Host session projection (paths only, no file contents) → pick the target folder by priority → one click on the header folder button to open it in your file manager**.
+
 ## Features
 
 - Adds a compact **文件夹** (Folder) button to the session header, next to the status chips.

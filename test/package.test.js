@@ -20,7 +20,15 @@ test('bundle patch row uses the package name', () => {
 });
 
 test('release metadata files exist', () => {
-  for (const file of ['README.md', 'README.zh.md', 'LICENSE', 'CHANGELOG.md', 'docs/preview.svg']) {
+  for (const file of [
+    'README.md',
+    'README.zh.md',
+    'LICENSE',
+    'CHANGELOG.md',
+    'docs/preview.svg',
+    'docs/how-it-works.zh.svg',
+    'docs/how-it-works.en.svg',
+  ]) {
     assert.ok(readFileSync(new URL(file, root)).length > 0, `${file} should not be empty`);
   }
 });

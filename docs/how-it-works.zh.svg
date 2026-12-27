@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="对话文件夹插件工作原理：从对话记录提取路径线索，选出目标文件夹，一键打开">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#e3eefc"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#1e3a5f" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#60a5fa"/>
+    </marker>
+    <style>
+      .title { font: 700 34px 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif; fill: #0f172a; }
+      .sub { font: 400 16px 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif; fill: #475569; }
+      .card-title { font: 700 17px 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif; fill: #0f172a; }
+      .body { font: 400 12.5px 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif; fill: #334155; }
+      .muted { font: 400 11.5px 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif; fill: #64748b; }
+      .mono { font: 400 11px Consolas,'SFMono-Regular',monospace; fill: #cbd5e1; }
+      .num { font: 700 15px 'Segoe UI',sans-serif; fill: #ffffff; }
+      .chip { font: 500 13px 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC','Segoe UI',sans-serif; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" rx="28" fill="url(#bg)"/>
+  <circle cx="1110" cy="40" r="150" fill="#dbeafe" opacity="0.45"/>
+  <circle cx="60" cy="700" r="130" fill="#dbeafe" opacity="0.35"/>
+
+  <text x="56" y="74" class="title">对话文件夹 · 它是怎么工作的</text>
+  <text x="56" y="106" class="sub">点一下标题栏的「文件夹」按钮，直接打开当前对话文件所在的文件夹。</text>
+  <rect x="968" y="36" width="176" height="32" rx="16" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="1056" y="57" text-anchor="middle" class="chip">DeepSeek Harness 插件</text>
+
+  <!-- card 1 -->
+  <rect x="56" y="142" width="244" height="392" rx="16" fill="#ffffff" filter="url(#shadow)"/>
+  <circle cx="88" cy="180" r="15" fill="#2563eb"/>
+  <text x="88" y="185" text-anchor="middle" class="num">1</text>
+  <text x="114" y="186" class="card-title">会话里留下的线索</text>
+  <rect x="76" y="210" width="204" height="78" rx="12" fill="#eef5ff" stroke="#d6e6fd"/>
+  <text x="90" y="236" class="body">可以导入，文件在这里：</text>
+  <rect x="90" y="246" width="130" height="7" rx="3.5" fill="#bfdbfe"/>
+  <rect x="90" y="260" width="152" height="7" rx="3.5" fill="#cfe2fd"/>
+  <rect x="90" y="274" width="100" height="7" rx="3.5" fill="#dbeafe"/>
+  <text x="78" y="322" class="body">• 回复里的文件链接</text>
+  <text x="78" y="350" class="body">• write / edit / present 等工具调用</text>
+  <text x="78" y="378" class="body">• 用户 @ 引用与工作目录</text>
+  <rect x="76" y="410" width="204" height="96" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="90" y="434" class="muted">不管你是翻聊天记录，还是</text>
+  <text x="90" y="454" class="muted">通过工具写文件，路径都会</text>
+  <text x="90" y="474" class="muted">被记录下来。</text>
+  <text x="90" y="494" class="mono" fill="#64748b"># paths, not contents</text>
+
+  <!-- card 2 -->
+  <rect x="340" y="142" width="244" height="392" rx="16" fill="#ffffff" filter="url(#shadow)"/>
+  <circle cx="372" cy="180" r="15" fill="#2563eb"/>
+  <text x="372" y="185" text-anchor="middle" class="num">2</text>
+  <text x="398" y="186" class="card-title">Host 会话投影</text>
+  <rect x="360" y="210" width="204" height="100" rx="10" fill="#0f172a"/>
+  <text x="376" y="236" class="mono" fill="#93c5fd">key: fileFolders</text>
+  <text x="376" y="258" class="mono">fold: tool/call</text>
+  <text x="376" y="276" class="mono">      user/assistant</text>
+  <text x="376" y="294" class="mono" fill="#86efac">→ { cwd, folders }</text>
+  <text x="362" y="342" class="body">• 只提取路径，不读文件内容</text>
+  <text x="362" y="370" class="body">• 过滤临时 / 依赖 / 系统目录</text>
+  <text x="362" y="398" class="body">• 随会话实时更新</text>
+  <rect x="360" y="426" width="204" height="80" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="374" y="450" class="muted">临时目录、node_modules、</text>
+  <text x="374" y="468" class="muted">.dsh、.git、缓存目录等</text>
+  <text x="374" y="486" class="muted">都不会被选中。</text>
+
+  <!-- card 3 -->
+  <rect x="624" y="142" width="244" height="392" rx="16" fill="#ffffff" filter="url(#shadow)"/>
+  <circle cx="656" cy="180" r="15" fill="#2563eb"/>
+  <text x="656" y="185" text-anchor="middle" class="num">3</text>
+  <text x="682" y="186" class="card-title">选出目标文件夹</text>
+  <rect x="644" y="210" width="204" height="82" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <rect x="658" y="224" width="14" height="11" rx="2" fill="#f59e0b"/>
+  <text x="680" y="234" class="mono" fill="#065f46">D:\work part\概率论</text>
+  <text x="680" y="252" class="mono" fill="#065f46">真题\practice</text>
+  <text x="658" y="274" class="muted" fill="#047857">将打开的文件夹</text>
+  <text x="646" y="326" class="body">优先：最近交付 / 写入的文件</text>
+  <text x="646" y="354" class="body">其次：用户引用、任意文件</text>
+  <text x="646" y="382" class="body">最后：会话工作目录</text>
+  <rect x="644" y="414" width="204" height="92" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="658" y="438" class="muted">点击前把鼠标停在按钮上，</text>
+  <text x="658" y="456" class="muted">就能预览完整的文件夹路径。</text>
+  <text x="658" y="482" class="muted">历史对话也能按需补取。</text>
+
+  <!-- card 4 -->
+  <rect x="908" y="142" width="244" height="392" rx="16" fill="#ffffff" filter="url(#shadow)"/>
+  <circle cx="940" cy="180" r="15" fill="#2563eb"/>
+  <text x="940" y="185" text-anchor="middle" class="num">4</text>
+  <text x="966" y="186" class="card-title">一键打开</text>
+  <rect x="928" y="210" width="204" height="52" rx="10" fill="#ffffff" stroke="#dbe7f7"/>
+  <text x="942" y="241" class="body">概率论备考</text>
+  <rect x="1026" y="221" width="92" height="30" rx="8" fill="url(#btn)"/>
+  <path d="M1038 229h7l2 2h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="#ffffff"/>
+  <text x="1060" y="241" class="body" fill="#ffffff" style="fill:#ffffff">文件夹</text>
+  <path d="M1030 276v18" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <rect x="928" y="306" width="204" height="152" rx="10" fill="#ffffff" stroke="#dbe7f7"/>
+  <rect x="928" y="306" width="204" height="30" rx="10" fill="#eef5ff"/>
+  <text x="942" y="326" class="muted" fill="#334155">practice</text>
+  <circle cx="944" cy="352" r="4" fill="#93c5fd"/>
+  <text x="956" y="356" class="body">M1_练习.pdf</text>
+  <circle cx="944" cy="380" r="4" fill="#93c5fd"/>
+  <text x="956" y="384" class="body">M1_详解.pdf</text>
+  <circle cx="944" cy="408" r="4" fill="#93c5fd"/>
+  <text x="956" y="412" class="body">专项练习.pdf</text>
+  <text x="936" y="482" class="muted">系统文件管理器直接定位</text>
+  <text x="936" y="500" class="muted">到该文件夹。</text>
+
+  <!-- arrows -->
+  <line x1="304" y1="330" x2="334" y2="330" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <line x1="588" y1="330" x2="618" y2="330" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <line x1="872" y1="330" x2="902" y2="330" stroke="#60a5fa" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+  <!-- bottom banner -->
+  <rect x="56" y="558" width="1096" height="100" rx="16" fill="#ffffff" stroke="#dbe7f7" filter="url(#shadow)"/>
+  <text x="80" y="590" class="card-title">为什么用起来省心</text>
+  <g>
+    <circle cx="88" cy="620" r="8" fill="#dcfce7"/>
+    <path d="M84 620l3 3 5-6" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="104" y="625" class="chip">无网络请求 · 无遥测</text>
+  </g>
+  <g>
+    <circle cx="352" cy="620" r="8" fill="#dcfce7"/>
+    <path d="M348 620l3 3 5-6" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="368" y="625" class="chip">历史对话同样支持</text>
+  </g>
+  <g>
+    <circle cx="600" cy="620" r="8" fill="#dcfce7"/>
+    <path d="M596 620l3 3 5-6" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="616" y="625" class="chip">悬停显示完整路径</text>
+  </g>
+  <g>
+    <circle cx="836" cy="620" r="8" fill="#dcfce7"/>
+    <path d="M832 620l3 3 5-6" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="852" y="625" class="chip">Windows 11 已验证</text>
+  </g>
+  <text x="600" y="692" text-anchor="middle" class="muted">对话文件夹 · 基于 DSH 会话投影与 desktopFiles.open</text>
+</svg>
